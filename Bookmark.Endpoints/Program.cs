@@ -1,3 +1,6 @@
+using Bookmark.Infrastructure.Connections;
+using Bookmark.Infrastructure.Data;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -7,6 +10,13 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
+builder.Services.AddScoped<IDbConnectionFactory>(sp =>
+{
+    var connectionString = builder.Configuration
+        .GetConnectionString("DefaultConnection");
+
+    return new SqlConnectionFactory(connectionString!);
+});
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
